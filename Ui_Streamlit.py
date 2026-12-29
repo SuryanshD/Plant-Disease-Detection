@@ -82,11 +82,16 @@ model = load_model(device)
 uploaded_file = st.file_uploader("Choose an image...", type=["jpg", "jpeg", "png"])
 if uploaded_file is not None:
     image = Image.open(uploaded_file).convert("RGB")
-    st.image(image, caption="Uploaded image", width="stretch")
 
     image_tensor = transform(image).unsqueeze(0).to(device)
     with torch.no_grad():
         probs = torch.softmax(model(image_tensor), dim=1)[0]
-    confidence, class_idx = probs.max(dim=0)
+    top = torch.topk(probs, k=3)
 
-    st.write(f"Prediction: {CLASS_LABELS[class_idx.item()]} ({confidence.item():.0%} confidence)")
+    left, right = st.columns([1, 2], gap="medium")
+    left.image(image, caption="Uploaded image", width="stretch")
+    best = top.indices[0].item()
+    right.write(f"Prediction: {CLASS_LABELS[best]} ({top.values[0].item():.0%} confidence)")
+    right.caption("Top 3")
+    for p, i in zip(top.values.tolist(), top.indices.tolist(), strict=True):
+        right.write(f"- {CLASS_LABELS[i]}: {p:.1%}")
