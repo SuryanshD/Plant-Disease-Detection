@@ -1,8 +1,6 @@
 # Plant disease detection with VGG16
 
-*Team project from my IBM AI internship (Jun–Jul 2024), which I led, directing a team of three
-interns. The original repository was hosted by teammate Suraj Singh Sajwan:
-https://github.com/surajsajwan00/Plant-Disease-Detection. Tidied up in December 2026.*
+*Team project from my IBM AI internship (Jun–Jul 2024), which I led. Tidied up in December 2026.*
 
 A VGG16 image classifier, fine-tuned from ImageNet weights, that identifies 38 plant/disease
 classes from a photo of a leaf, with a small Streamlit app for trying it out.
@@ -89,10 +87,8 @@ is its true class.
 ## Team
 
 - **Suryansh Deoli** ([@SuryanshD](https://github.com/SuryanshD)): project lead
-- **Suraj Singh Sajwan** ([@surajsajwan00](https://github.com/surajsajwan00)): hosted the original
-  repository
-
-Built during an AI internship at IBM, with a team of three interns.
+- **Suraj Singh Sajwan** ([@surajsajwan00](https://github.com/surajsajwan00)): teammate; the
+  original repository is under his account
 
 ## Acknowledgements
 
