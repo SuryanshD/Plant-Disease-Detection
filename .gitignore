@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+# Trained weights: download separately, see Model/README.md
+Model/*.pth

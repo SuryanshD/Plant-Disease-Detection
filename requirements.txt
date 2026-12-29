@@ -1,8 +1,8 @@
-streamlit==1.22.0
-tensorflow==2.13.0
-numpy==1.24.0
-pandas==1.5.0
-opencv-python==4.8.0
-Pillow==10.0.0
-torch==2.0.1
-torchvision==0.16.0
+# Runs the Streamlit UI (Ui_Streamlit.py). Tested Dec 2026 on Python 3.12.
+# The original list here couldn't be installed: opencv-python==4.8.0 was never
+# released, torchvision 0.16 needs torch 2.1 (2.0.1 was pinned), and the
+# TensorFlow/OpenCV/pandas entries weren't used by the UI.
+torch==2.16.0
+torchvision==0.29.2
+streamlit==1.69.0
+pillow==13.0.0
